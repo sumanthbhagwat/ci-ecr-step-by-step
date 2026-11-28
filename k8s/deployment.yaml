@@ -19,6 +19,6 @@ spec:
     spec:
       containers:
         - name: ci-practice-app
-          image: 833984136171.dkr.ecr.ap-south-1.amazonaws.com/ci-practice-app//amazonaws.com
+          image: 833984136171.dkr.ecr.ap-south-1.amazonaws.com/ci-practice-app:latest
           ports:
             - containerPort: 8000
