@@ -97,7 +97,8 @@ jobs:
         run: aws eks update-kubeconfig --name ${{ env.EKS_CLUSTER_NAME }} --region ${{ env.AWS_REGION }}
 
       - name: Deploy Manifests and Update Image Tag
-        run: |
+        run: | 
+          kubectl delete deployment ci-practice-app --ignore-not-found
           kubectl apply -f k8s/
-          kubectl rollout restart deployment/ci-practice-app
+          
           kubectl rollout status deployment/ci-practice-app --timeout=180s
