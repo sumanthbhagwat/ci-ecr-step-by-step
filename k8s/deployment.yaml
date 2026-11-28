@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ci-practice-app
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: ci-practice-app
+  template:
+    metadata:
+      labels:
+        app: ci-practice-app
+    spec:
+      containers:
+        - name: ci-practice-app
+          image: ://amazonaws.com
+          ports:
+            - containerPort: 8000
