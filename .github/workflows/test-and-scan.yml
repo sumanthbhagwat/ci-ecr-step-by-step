@@ -99,5 +99,5 @@ jobs:
       - name: Deploy Manifests and Update Image Tag
         run: |
           kubectl apply -f k8s/
-          kubectl set image deployment/ci-practice-app ci-practice-app=://amazonaws.com{{ github.sha }}
+          kubectl set image deployment/ci-practice-app
           kubectl rollout status deployment/ci-practice-app --timeout=180s
